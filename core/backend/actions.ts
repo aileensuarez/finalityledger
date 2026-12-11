@@ -1,6 +1,6 @@
 "use server";
 
-import { publicPath } from "../urls";
+import { absoluteUrl } from "../urls";
 import { redirect } from "next/navigation";
 import { transaction } from "./db/client";
 import { profileById, rules } from "./db/atlas";
@@ -72,5 +72,7 @@ export async function simulate(
         "Unable to save this scenario. The service may be busy; please try again shortly.",
     };
   }
-  redirect(publicPath(`/simulator?run=${id}#results`));
+  // An absolute public URL works for both hydrated and plain HTML form submissions.
+  // A root-relative prefixed URL would have basePath added a second time by Next.js.
+  redirect(absoluteUrl(`/simulator?run=${id}#results`));
 }
