@@ -1,0 +1,44 @@
+name: FinalityLedger checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: finalityledger
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Configure isolated test database
+        run: |
+          printf 'DATABASE_URL=postgres://postgres:postgres@localhost:5432/finalityledger\nSITE_URL=http://localhost:5193\nINDEXABLE=false\n' > .env
+      - run: npm run migrate && npm run seed
+      - run: npm run check && npm test && npm run test:db
+      - run: npm run build && npm run typecheck
+      - name: Smoke-test standalone output
+        run: |
+          npm run start:local > /tmp/finality-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:5193/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:http

@@ -1,6 +1,14 @@
-# nextjs-postgres: agent guide
+# FinalityLedger: agent guide
 
-Next.js (App Router) + TypeScript + PostgreSQL. A skeleton: a map of where files go, not a prebuilt product. No theme, content or feature is included; add only what this user needs. The architecture is decided and wired: don't redesign it. Generate files, then write the code inside them. Read only the modules you're working on and what they import; inspect `scripts/` only when changing or troubleshooting the tooling.
+Next.js App Router, strict TypeScript (`noUncheckedIndexedAccess`) and PostgreSQL. Read the project README for model assumptions, local setup and verification commands. This is a working educational atlas, not the untouched starter skeleton. Preserve the inherited architecture below.
+
+## Product ownership
+
+- Core owns chain/profile data, confirmation bands, sample policies, read pages, simulator validation/persistence and shared presentation.
+- Optional modules: `risk`, `settlement`, `policy`, `comparator`. They consume core through typed functions and fill the `simulator.results` / `atlas.compare` slots. Core remains functional with all optional modules off.
+- Source links and reviewed dates belong with the seeded chain records. Distinguish protocol facts from illustrative fees, timings, scores and policies. Never describe a modeled wait or probability as guaranteed settlement.
+- Public content is server-rendered; simulator records remain noindex and expire after 30 days. Keep `.env`, `.local/`, database files and generated output out of Git.
+- Run build, type checks, unit/database tests and relevant browser checks. `npm run test:features` rebuilds the project with add-ons disabled and restores manifests; stop any running preview before using it. See `docs/VERIFICATION.md` for the latest local evidence and limits.
 
 ## Architecture contract
 - `app/`: wiring only.
@@ -147,3 +155,13 @@ The starter has no look of its own, on purpose. Design one for this product; aim
   2. Change the copy, keeping file names and `index.ts` exports. Add only new, additive migrations.
   3. `npm run switch -- tasks tasks-v2`, then migrate and build. Reverse the names to go back.
   4. Once proven, `npm run remove -- tasks` (its migrations are kept).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

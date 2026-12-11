@@ -8,7 +8,7 @@ const report = (file, message) => problems.push(`${file}: ${message}`);
 const exists = path => access(path).then(() => true, () => false);
 
 const FIELDS = {
-  manifest: ['id', 'enabled', 'requires', 'pages', 'api', 'slots', 'replaces', 'retired'],
+  manifest: ['id', 'enabled', 'requires', 'pages', 'api', 'slots', 'replaces', 'retired', 'requestGuard'],
   pages: ['path', 'label', 'area', 'component', 'nav', 'icon', 'indexable', 'role'],
   api: ['path', 'handler'],
   slots: ['name', 'component', 'order'],
@@ -68,6 +68,12 @@ for (const [id, manifest] of found) {
 const reaches = (from, to, seen = new Set()) => (found.get(from)?.requires ?? [])
   .some(n => n === to || (!seen.has(n) && seen.add(n) && reaches(n, to, seen)));
 for (const id of found.keys()) if (reaches(id, id)) report(`${dirOf(id)}/manifest.json`, 'circular dependency');
+
+// Request guards are optional module-owned backend exports, wired only when enabled.
+for (const [id, manifest] of found) {
+  if (manifest.requestGuard && !/^[A-Za-z_$][\w$]*$/.test(manifest.requestGuard))
+    report(`${id}/manifest.json`, 'requestGuard must name a backend/index.ts export');
+}
 
 // Imports.
 for (const file of [...(await walk('features', /\.(ts|tsx)$/)), ...(await walk('core', /\.(ts|tsx)$/))]) {

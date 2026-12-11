@@ -12,3 +12,5 @@ public/gen/
 # Local editor and macOS files
 .DS_Store
 *.log
+
+.local/

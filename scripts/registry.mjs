@@ -90,6 +90,21 @@ const enabled: string[] = ${JSON.stringify(ids)};
 export const isEnabled = (id: string) => enabled.includes(id);
 `);
 
+  // Generate imports from active owners, so removing a feature leaves no dangling guard.
+  const guards = ids.filter(id => found.get(id).requestGuard).map((id, i) => {
+    const name = found.get(id).requestGuard;
+    if (!/^[A-Za-z_$][\w$]*$/.test(name)) fail('Invalid requestGuard for ' + id);
+    return { id, name, local: `Guard${i}` };
+  });
+  await put('generated/request-guards.ts', `${header}
+${guards.map(g => `import { ${g.name} as ${g.local} } from '../${dirOf(g.id)}/backend';`).join('\n')}
+const guards: ((path: string) => Promise<boolean>)[] = [${guards.map(g => g.local).join(', ')}];
+export async function missingFeatureRoute(path: string): Promise<boolean> {
+  for (const guard of guards) if (await guard(path)) return true;
+  return false;
+}
+`);
+
   const imported = [];
   const entries = [...slots].sort(([a], [b]) => a.localeCompare(b)).map(([name, list]) => {
     list.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));

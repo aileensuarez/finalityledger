@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-postgres",
+  "name": "finalityledger",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -7,20 +7,31 @@
     "prebuild": "node scripts/registry.mjs && node scripts/check.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start.mjs",
     "new": "node scripts/new.mjs",
     "remove": "node scripts/remove.mjs",
     "replace": "node scripts/replace.mjs",
     "switch": "node scripts/switch.mjs",
     "check": "node scripts/check.mjs",
     "migrate": "node scripts/migrate.mjs",
-    "test": "node --test \"core/**/*.test.ts\" \"features/**/*.test.ts\""
+    "test": "node --test \"core/**/*.test.ts\" \"features/**/*.test.ts\" tests/seo-urls.test.mjs",
+    "seed": "node scripts/seed.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:db": "node --env-file=.env --test tests/database.test.mjs",
+    "db:local": "bash scripts/local-db.sh",
+    "start:local": "node scripts/start.mjs --port 5193",
+    "cleanup": "node scripts/cleanup.mjs",
+    "test:http": "node scripts/verify-http.mjs",
+    "test:features": "node scripts/verify-feature-removal.mjs",
+    "test:seo": "node scripts/verify-seo.mjs",
+    "postbuild": "node scripts/prepare-standalone.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",
     "pg": "^8.16.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

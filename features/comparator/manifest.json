@@ -1,0 +1,21 @@
+{
+  "id": "comparator",
+  "enabled": true,
+  "requires": [],
+  "pages": [
+    {
+      "path": "/compare/[pair]",
+      "label": "Compare",
+      "area": "public",
+      "component": "ComparePage"
+    }
+  ],
+  "slots": [
+    {
+      "name": "atlas.compare",
+      "component": "CompareLinks",
+      "order": 10
+    }
+  ],
+  "requestGuard": "missingComparisonRoute"
+}

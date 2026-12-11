@@ -1,0 +1,13 @@
+{
+  "id": "settlement",
+  "enabled": true,
+  "requires": [],
+  "pages": [],
+  "slots": [
+    {
+      "name": "simulator.results",
+      "component": "SettlementSimulatorResults",
+      "order": 20
+    }
+  ]
+}

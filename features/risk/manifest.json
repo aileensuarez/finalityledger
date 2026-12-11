@@ -1,0 +1,13 @@
+{
+  "id": "risk",
+  "enabled": true,
+  "requires": [],
+  "pages": [],
+  "slots": [
+    {
+      "name": "simulator.results",
+      "component": "RiskSimulatorResults",
+      "order": 10
+    }
+  ]
+}

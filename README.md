@@ -1,68 +1,110 @@
-# nextjs-postgres
+# FinalityLedger
 
-A skeleton for building a website or web app with an AI coding agent. It gives you and your agent a shared map of where everything goes, so a project stays organized as it grows. Nothing is prebuilt: no theme, no content, no features. Tell your agent what to build.
+**Included isn’t irreversible.** An educational blockchain finality, reorg-risk and cross-chain settlement atlas, built from [CodigoAi’s Next.js + PostgreSQL starter](https://github.com/codigoai-dev/starter-project-nextjs-postgres).
 
-It keeps code in the right place. It doesn't check that the code works or is secure, so review what gets built.
+[Explore FinalityLedger’s blockchain finality atlas](https://codigoai.dev/projects/finalityledger) · [Engineering notes](https://codigoai.dev/notes/finalityledger)
 
-**Stack:** Next.js (App Router), React, TypeScript, PostgreSQL (`pg`), Node.js 24+. Four dependencies, no UI library or ORM.
+A server-rendered atlas for Bitcoin, Ethereum, OP Mainnet and Arbitrum One, with eight sample settlement paths and a PostgreSQL-backed simulator. No wallet connection, live RPC feed, third-party auth, queue, Redis, external search service or UI library.
 
-## Structure
+[![FinalityLedger blockchain finality and settlement atlas](public/social.png)](https://codigoai.dev/projects/finalityledger)
 
-```
-app/        wiring only: layouts, menu, sitemap, error pages
-core/       the project's essentials (home, products, checkout...) plus shared plumbing
-features/   optional extras, one folder each (a payment method, reviews, a blog)
-scripts/    new, remove, replace, switch, migrate, check
-```
+## Run locally
 
-- **Core** is what the project can't work without. It works on its own.
-- **Features** can be added, removed, turned off or swapped. They use core; core never uses them. A feature fills slots that core pages offer.
-- Core and every feature have the same shape: `manifest.json`, `frontend/`, `backend/` (with `db/migrations`). The manifest creates the pages, menu links, icons and slot content, so nothing is wired by hand.
-- Why: files have assigned places, changes stay inside one folder, parts can be removed or replaced safely, and people can work on separate features without conflicts. The build checks these rules.
+Requires Node 24+ and PostgreSQL with permission to install `btree_gist`. The application has five runtime packages: Next.js, React, React DOM, pg and zod.
 
-## Run
-
-Needs Node.js 24 or newer, and PostgreSQL once you store data.
-
-```bash
-git clone https://github.com/codigoai-dev/starter-project-nextjs-postgres.git
-cd starter-project-nextjs-postgres
-npm install
-npm run dev
+```sh
+npm ci
+cp .env.example .env
+# Set DATABASE_URL to a dedicated PostgreSQL database.
+npm run migrate
+npm run seed
+npm run build
+npm run start:local
 ```
 
-Open http://localhost:3000 for a short manual page (`welcome.html`). When you build the home page, delete it and `app/route.ts`. For production: `npm run build`, then `npm run start`.
+Open **http://localhost:5193**. The production server loads the minified standalone build. The build prepares public assets and database maintenance scripts, and excludes private environment files from the deployment output. For editing, `npm run dev` is also available (the starter dev script uses port 3000 by default).
 
-Behind a proxy that handles HTTPS, set `SITE_URL` to the public address, or form posts to your API are refused.
+On the development Mac, `npm run db:local` can prepare an isolated PostgreSQL 19 cluster on loopback port 55439 **instead of copying .env.example**. It uses the already-installed `/Library/PostgreSQL/19/bin` binaries, generates a password, and writes ignored `.env` and `.local/` files. Set `PG_BIN` if your installed PostgreSQL binaries live elsewhere. It will not overwrite an existing .env. This is a local helper, not a production database provisioner.
 
-## Add things
+Stop the local database with `PG_BIN/pg_ctl -D .local/postgres stop` (replace PG_BIN with the actual installation path). Stop Next.js with Ctrl+C.
 
-```bash
-npm run new -- core products products   # a core page
-npm run new -- pay-card --slot checkout.payment   # a feature that fills a slot
-npm run new -- docs docs                # a feature with a public page
-npm run remove -- docs                  # remove a feature cleanly
+## Architecture
+
+```text
+app/                    Next.js wiring: layouts, sitemap, robots, boundaries
+core/
+  backend/db/           pg pool, queries, migrations and idempotent seed
+  backend/lib/          validated domain types and shared presentation helpers
+  backend/actions.ts    validated, transactional simulation persistence
+  frontend/pages/       hub, chain, settlement profile, simulator, methodology
+features/
+  risk/                 PoW catch-up approximation / checkpoint explanation
+  settlement/           additive stage and fee estimator
+  policy/               example value / use-case checkpoint selection
+  comparator/           chain and settlement-path comparison pages
 ```
 
-Turn a feature off with `"enabled": false` in its manifest. Upgrade one beside the working version with `npm run replace` and `npm run switch`.
+Core offers `simulator.results` and `atlas.compare` slots. Features consume core; core never imports feature implementations. Disable an add-on in its manifest and rebuild: its slot contributions disappear, and disabling comparator also removes its routes and sitemap entries. The atlas and saved scenario inputs still work with all add-ons disabled. Do not edit generated route files.
 
-## Database
+## Data integrity
 
-```bash
-cp .env.example .env     # edit DATABASE_URL if yours differs
-npm run migrate          # creates tables and loads any sample data
+- Normalized `chains`, `settlement_profiles`, `confirmation_tiers`, `policy_rules`, `simulation_runs` tables.
+- JSONB contains versioned-by-code finality and timing/fee assumptions. Stored generated columns expose finality model, block interval, risk tier and duration to indexes.
+- Chain and profile lists use ID keyset cursors (`after`), with bounded pages. Sitemap enumeration follows those cursors.
+- `int4range` confirmation bands use `EXCLUDE USING gist (chain_id WITH =, risk_level WITH =, confirmations WITH &&)` backed by `btree_gist`. Adjacent half-open ranges can coexist; overlapping ranges for the same chain and risk band cannot.
+- `npm run migrate` records transactional migrations under a PostgreSQL advisory lock. `npm run seed` is explicitly repeatable and updates the maintained sample snapshot without duplicating profiles.
+
+## Modeling boundaries
+
+Read `/methodology` before interpreting a result. The seed contains source-reviewed protocol context and **illustrative** execution budgets, batch delays, fees and policy bands. It is not a network monitor or transaction guarantee.
+
+The risk engine implements the Bitcoin whitepaper section 11 Poisson approximation with an explicit attacker hash-share input. It never invents a PoS or L2 reversal probability. Fixed checkpoint/rollup scores are illustrative category markers, not measured risk or rankings. Economic finality and canonical bridge withdrawal eligibility are different checkpoints. Stage sums are a serial budget, not an SLA or a claim that stages never overlap.
+
+Primary references (reviewed 9 December 2026):
+
+- [Bitcoin payment processing](https://developer.bitcoin.org/devguide/payment_processing.html) and [whitepaper, section 11](https://bitcoin.org/bitcoin.pdf).
+- [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/).
+- [OP Stack withdrawals](https://specs.optimism.io/protocol/withdrawals.html).
+- [Arbitrum withdrawal monitoring](https://developer.arbitrum.io/arbitrum-bridge/withdrawal-monitoring).
+
+Changing protocol versions or live conditions requires reviewing these assumptions. Arbitrum’s sample challenge is 45,818 parent blocks at 12 seconds (~6.4 days), with posting/assertion cadence separate. OP’s sample uses seven days after proving.
+
+## Public simulator & privacy
+
+Zod validates Server Action input and domain JSON. SQL values are parameterized. Next.js checks Server Action origins; API wiring retains the starter’s origin guard. The action body limit is 16 KB. Errors shown to visitors never expose database details.
+
+Anonymous writes are capped globally at 60 accepted simulations per minute using a transaction-level advisory lock and indexed time query. This shared demo budget is intentionally simple: it prevents unbounded accepted writes but is not full distributed abuse protection. Consider per-client controls at your hosting boundary for an exposed service.
+
+Scenarios retain their original input, policy data and model assumptions for reproducibility. No wallet address, IP address or user agent is stored by this application. Anyone with a scenario UUID link can read it. Do not enter sensitive values. Old runs are deleted on successful writes after 30 days; run `npm run cleanup` daily for maintenance even when there are no submissions. The app does not ship an external scheduler.
+
+## SEO & deployment
+
+Every public content page has server-rendered content, unique metadata, canonical URLs and social artwork. Settlement profiles include TechArticle and BreadcrumbList JSON-LD. Comparison pages share one normalized canonical for each pair. The simulator and its saved runs are noindex and excluded from the sitemap.
+
+Local/default configuration is **private/noindex**. Before a deliberate public deployment, set `SITE_URL` to the real HTTPS origin and `INDEXABLE=true`, then rebuild and restart. Check `/robots.txt`, `/sitemap.xml`, canonicals and social-image URLs. Use persistent PostgreSQL, HTTPS, a narrowly privileged application role, backups and your host’s process supervision. No cloud resources or domain have been provisioned by this project.
+
+## Verification
+
+```sh
+npm run check       # manifest, ownership and dependency contracts
+npm run typecheck   # strict TypeScript + noUncheckedIndexedAccess
+npm test            # domain and add-on algorithm tests
+npm run test:db     # real PostgreSQL, rollback-only checks
+npm run build       # optimized Next.js build
 ```
 
-No PostgreSQL yet? Install it from postgresql.org, or with Docker: `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app postgres`.
-
-## Where things go
-
-- Site name, description, private mode: `core/site.ts` (`mode: 'private'` keeps the whole project out of search engines).
-- Colors, fonts, spacing, error-page look: `core/frontend/styles/theme.css`.
-- Menu and footer markup: `core/frontend/shell/`.
-- Fixed text or data: `content/` in the module. Tests: `*.test.ts` beside the code.
-- Agents: read `AGENTS.md`.
+Database tests use your configured dedicated database and roll back their fixtures. They verify range exclusion and adjacent boundaries, generated columns, seed idempotence, keyset traversal, parameterized inputs and simulation inserts. Browser checks should cover all page types, form persistence/error states, keyboard navigation, narrow layouts and reduced motion. The initial local audit is recorded in `docs/VERIFICATION.md`.
 
 ## License
 
-MIT, see `LICENSE`. Made by Aileen Suarez. See more at [codigoai.dev](https://codigoai.dev).
+MIT. Original starter by Aileen Suarez / CodigoAi; preserve `LICENSE`. Protocol marks and referenced documentation remain their owners’ work. No third-party font, icon or diagram runtime is downloaded by the application.
+
+GitHub Actions runs an isolated PostgreSQL-backed verification workflow on pushes and pull requests. It does not deploy the site. `node scripts/verify-feature-removal.mjs` also exercises an all-add-ons-disabled build and restores the manifests afterward; stop any running Next.js server first because it rebuilds `.next/`.
+
+For a subpath deployment, set NEXT_PUBLIC_BASE_PATH (for example /atlas) before building. SITE_URL is the origin; metadata, assets and sitemap entries include the base path. Local previews remain noindex; explicitly set INDEXABLE=true only for a public deployment.
+
+Feature manifests can declare `requestGuard`, naming an async `(path: string) => Promise<boolean>` export from their `backend/index.ts`. The registry generates guard wiring only for active modules; returning true means a missing record. Comparator owns its comparison guard. Core owns only chain/profile record checks. Root `proxy.ts` composes both without core importing optional features.
+
+`npm run test:features -- --remove` additionally tests actual removal of all optional feature folders, restoring them afterward. Stop previews first; both feature verification modes rebuild `.next/`.
+
+For production, deploy `.next/standalone/` with Node 24+, supply DATABASE_URL and SITE_URL through the service environment, and run `node server.js` with HOSTNAME=127.0.0.1 and PORT set behind your HTTPS proxy. INDEXABLE=true explicitly enables public indexing. Run database migrations before switching releases and schedule `node scripts/cleanup.mjs` daily; maintain PostgreSQL backups. `npm start` starts the same output from a source checkout, bound to loopback by default (override LISTEN_HOST when your host requires it).

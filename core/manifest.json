@@ -2,5 +2,40 @@
   "id": "core",
   "enabled": true,
   "requires": [],
-  "pages": []
+  "pages": [
+    {
+      "path": "/",
+      "label": "Atlas",
+      "area": "public",
+      "component": "HomePage",
+      "nav": 10
+    },
+    {
+      "path": "/chains/[chain]",
+      "label": "Chain",
+      "area": "public",
+      "component": "ChainPage"
+    },
+    {
+      "path": "/routes/[chain]/[slug]",
+      "label": "Route",
+      "area": "public",
+      "component": "RoutePage"
+    },
+    {
+      "path": "/simulator",
+      "label": "Simulator",
+      "area": "public",
+      "component": "SimulatorPage",
+      "nav": 20,
+      "indexable": false
+    },
+    {
+      "path": "/methodology",
+      "label": "Methodology",
+      "area": "public",
+      "component": "MethodologyPage",
+      "nav": 30
+    }
+  ]
 }

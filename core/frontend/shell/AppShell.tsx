@@ -1,8 +1,13 @@
-import Link from 'next/link';
-import type { ReactNode } from 'react';
-import NavLinks, { type NavItem } from './NavLinks';
+import Link from "next/link";
+import type { ReactNode } from "react";
+import NavLinks, { type NavItem } from "./NavLinks";
 
-type Props = { name: string; links: NavItem[]; footer?: ReactNode; children: ReactNode };
+type Props = {
+  name: string;
+  links: NavItem[];
+  footer?: ReactNode;
+  children: ReactNode;
+};
 
 // Full-screen shell for tools and dashboards: sidebar, no footer. `footer` sits at the bottom of the sidebar.
 export default function AppShell({ name, links, footer, children }: Props) {
@@ -10,7 +15,9 @@ export default function AppShell({ name, links, footer, children }: Props) {
     <div className="app">
       <aside className="side">
         <nav aria-label="App">
-          <Link className="brand" href="/">{name}</Link>
+          <Link className="brand" href="/">
+            {name}
+          </Link>
           <NavLinks links={links} />
         </nav>
         {footer}

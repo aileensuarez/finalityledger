@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+const origin = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:5194/atlas';
+const canonicalRoot = process.env.EXPECTED_PUBLIC_URL ?? 'https://atlas.example/atlas';
+const response = await fetch(origin + '/sitemap.xml');
+assert.equal(response.status, 200);
+const urls = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x => x[1]);
+assert.ok(urls.length > 0);
+for (const url of urls) {
+  assert.ok(url === canonicalRoot || url.startsWith(canonicalRoot + '/'));
+  assert.ok(!url.includes('/simulator'));
+  const r = await fetch(origin + url.slice(canonicalRoot.length));
+  assert.equal(r.status, 200, url);
+  const html = await r.text();
+  assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+  assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), url);
+  assert.ok(html.includes(canonicalRoot + '/social.png'), url);
+  assert.ok(html.includes(canonicalRoot + '/icon.svg'), url);
+}
+assert.match(await (await fetch(origin + '/simulator')).text(), /noindex/);
+for (const asset of ['/social.png', '/icon.svg']) assert.equal((await fetch(origin + asset)).status, 200);
+for (const path of ['/chains/missing-chain', '/routes/bitcoin/missing-profile', '/compare/bitcoin-vs-missing']) {
+  const r = await fetch(origin + path); assert.equal(r.status, 404, path);
+  assert.match(await r.text(), /noindex/);
+}
+console.log(`${urls.length} public pages: canonical, indexable HTML, social image/favicon verified; simulator noindex and missing records 404.`);

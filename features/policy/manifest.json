@@ -1,0 +1,13 @@
+{
+  "id": "policy",
+  "enabled": true,
+  "requires": [],
+  "pages": [],
+  "slots": [
+    {
+      "name": "simulator.results",
+      "component": "PolicySimulatorResults",
+      "order": 30
+    }
+  ]
+}
