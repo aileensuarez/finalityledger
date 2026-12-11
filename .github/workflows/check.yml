@@ -42,3 +42,4 @@ jobs:
             sleep 1
           done
           npm run test:http
+          TEST_ORIGIN=http://localhost:5193 EXPECTED_PUBLIC_URL=http://localhost:5193 npm run test:actions

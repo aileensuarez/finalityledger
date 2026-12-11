@@ -23,3 +23,5 @@ No live chain or fee feed. Timings, fees, category scores and policies are educa
 ## Subpath and optional-module checks — 11 December 2026
 
 The production build passed with a deployment subpath. Twenty public content routes passed canonical, favicon/social-image URL and indexability checks; simulator pages stayed noindex and missing records returned 404. Request guard wiring imports only active modules. Core pages also built and served with every optional module disabled and physically removed; all manifests/folders were restored. Nine unit tests and the rollback-only PostgreSQL test passed. Clear stale .next route types before optional-module verification and stop any active preview first. Host showcase controls are not part of this source tree.
+
+`npm run test:actions` submits both ordinary HTML and hydrated Server Actions, verifies persisted results and checks that redirects contain the configured mount path exactly once. Set TEST_ORIGIN to the running app URL and EXPECTED_PUBLIC_URL to its canonical public root when testing behind a proxy. It writes two anonymous numerical scenarios; use an isolated test database or a deliberate deployment smoke test.
