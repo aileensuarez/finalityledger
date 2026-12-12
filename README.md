@@ -110,3 +110,5 @@ Feature manifests can declare `requestGuard`, naming an async `(path: string) =>
 For production, deploy `.next/standalone/` with Node 24+, supply DATABASE_URL and SITE_URL through the service environment, and run `node server.js` with HOSTNAME=127.0.0.1 and PORT set behind your HTTPS proxy. INDEXABLE=true explicitly enables public indexing. Run database migrations before switching releases and schedule `node scripts/cleanup.mjs` daily; maintain PostgreSQL backups. `npm start` starts the same output from a source checkout, bound to loopback by default (override LISTEN_HOST when your host requires it).
 
 The public header switches to a native Menu disclosure at 800px and below. Links remain usable without JavaScript. After hydration, Escape, outside clicks, route changes and returning to desktop close the menu; keyboard dismissal returns focus to its summary.
+
+The footer’s Contact engineer link opens [CodigoAi’s enquiry form](https://codigoai.dev/contact?project=finalityledger) with FinalityLedger preselected. Form handling remains on CodigoAi; no contact form or email configuration is copied into this application.
