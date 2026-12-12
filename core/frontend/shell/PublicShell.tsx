@@ -1,3 +1,4 @@
+import CopyrightYear from '../components/CopyrightYear';
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { NavItem } from "./NavLinks";
@@ -38,7 +39,7 @@ export default function PublicShell({
       </main>
       <footer className="bar foot">
         {footer}
-        <p>FinalityLedger / An educational settlement atlas</p>
+        <p>© <CopyrightYear initialYear={new Date().getFullYear()} /> {name}</p>
         <p>
           Built by <a href="https://aileensuarez.dev">Aileen Suarez</a> ·{" "}
           <a href="https://codigoai.dev">CodigoAi</a> ·{" "}
