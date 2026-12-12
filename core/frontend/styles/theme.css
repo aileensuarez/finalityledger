@@ -1097,3 +1097,18 @@ tr:last-child th {
     scroll-behavior: auto !important;
   }
 }
+
+/* One-row mobile header with an accessible native navigation disclosure. */
+.mobile-navigation { display: none; position: relative; }
+.mobile-navigation > summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; list-style: none; cursor: pointer; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.mobile-navigation > summary::-webkit-details-marker { display: none; }
+.mobile-navigation[open] > summary { color: var(--mint); background: var(--panel-high); }
+.mobile-navigation-links { position: absolute; inset-block-start: calc(100% + .5rem); inset-inline-end: 0; width: max-content; min-width: 12rem; max-width: calc(100vw - 2.5rem); padding: .4rem; display: grid; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.mobile-navigation-links a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .55rem .85rem; text-decoration: none; overflow-wrap: anywhere; }
+.mobile-navigation-links a:is(:hover, [aria-current="page"]) { color: var(--mint); background: var(--panel-high); }
+@media (max-width: 800px) {
+  .bar nav { flex-wrap: nowrap; gap: .75rem; min-height: 64px; padding-block: .5rem; }
+  .bar .brand { width: auto; margin-right: auto; }
+  .desktop-navigation { display: none; }
+  .mobile-navigation { display: block; }
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import NavLinks, { type NavItem } from "./NavLinks";
+import type { NavItem } from "./NavLinks";
+import ResponsiveNavigation from "./ResponsiveNavigation";
 type Props = {
   name: string;
   links: NavItem[];
@@ -28,9 +29,7 @@ export default function PublicShell({
             </span>
             {name}
           </Link>
-          <div className="nav-links">
-            <NavLinks links={links} />
-          </div>
+          <ResponsiveNavigation links={links} />
           {header}
         </nav>
       </header>

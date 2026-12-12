@@ -3,9 +3,9 @@ import Link from "next/link";
 export type NavItem = { path: string; label: string; icon?: string };
 
 // Menu links. Icons are SVG files from each feature's folder, checked and read at build time.
-export default function NavLinks({ links }: { links: NavItem[] }) {
+export default function NavLinks({ links, current }: { links: NavItem[]; current?: string }) {
   return links.map((link) => (
-    <Link key={link.path} href={link.path}>
+    <Link key={link.path} href={link.path} aria-current={link.path === current ? "page" : undefined}>
       {link.icon && (
         <span
           className="nav-icon"
