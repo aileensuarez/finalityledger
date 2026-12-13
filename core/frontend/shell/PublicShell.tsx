@@ -47,7 +47,7 @@ export default function PublicShell({
         </p>
         <nav className="project-links" aria-label="Footer">
               <a href="https://codigoai.dev/projects">All projects</a>
-              <a href="https://codigoai.dev/notes/finalityledger">Engineering notes</a>
+              <a href="https://codigoai.dev/notes/building-a-blockchain-settlement-simulator-with-nextjs">Engineering notes</a>
               <Link href="/methodology">About the model</Link>
               <Link href="/methodology#privacy">Privacy</Link>
               <a href="https://codigoai.dev/contact?project=finalityledger">Contact engineer</a>

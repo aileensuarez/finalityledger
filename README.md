@@ -2,7 +2,7 @@
 
 **Included isn’t irreversible.** An educational blockchain finality, reorg-risk and cross-chain settlement atlas, built from [CodigoAi’s Next.js + PostgreSQL starter](https://github.com/codigoai-dev/starter-project-nextjs-postgres).
 
-[Explore FinalityLedger’s blockchain finality atlas](https://finalityledger.codigoai.dev) · [Engineering notes](https://codigoai.dev/notes/finalityledger)
+[Explore FinalityLedger’s blockchain finality atlas](https://finalityledger.codigoai.dev) · [Engineering notes](https://codigoai.dev/notes/building-a-blockchain-settlement-simulator-with-nextjs)
 
 A server-rendered atlas for Bitcoin, Ethereum, OP Mainnet and Arbitrum One, with eight sample settlement paths and a simulator that runs in the browser. No wallet connection, live RPC feed, third-party auth, queue, Redis, external search service or UI library.
 
