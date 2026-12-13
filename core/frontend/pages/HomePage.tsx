@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { listChains, listProfiles, atlasStats } from "../../backend/db/atlas";
 import { listSchema } from "../../backend/lib/domain";
-import { ChainCard, ProfileCard } from "../components/Atlas";
+import { ChainCard, JsonLd, ProfileCard } from "../components/Atlas";
+import { site } from "../../site";
 import { pageMetadata } from "../seo/metadata";
 import { Slot } from "../../../generated/slots";
 export const dynamic = "force-dynamic";
@@ -25,6 +26,25 @@ export default async function HomePage({
   const shown = chains.slice(0, 20);
   return (
     <>
+      {site.mode === "public" && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${site.url}#website`,
+          name: site.name,
+          url: site.url,
+          publisher: {
+            "@type": "Person",
+            "@id": "https://aileensuarez.dev/#person",
+            name: "Aileen Suarez",
+            url: "https://aileensuarez.dev/",
+            sameAs: [
+              "https://www.linkedin.com/in/aileensuarez/",
+              "https://github.com/aileensuarez",
+            ],
+          },
+        }} />
+      )}
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">
