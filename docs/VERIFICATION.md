@@ -24,7 +24,7 @@ No live chain or fee feed. Timings, fees, category scores and policies are educa
 
 The production build passed with a deployment subpath. Twenty public content routes passed canonical, favicon/social-image URL and indexability checks; simulator pages stayed noindex and missing records returned 404. Request guard wiring imports only active modules. Core pages also built and served with every optional module disabled and physically removed; all manifests/folders were restored. Nine unit tests and the rollback-only PostgreSQL test passed. Clear stale .next route types before optional-module verification and stop any active preview first. Host showcase controls are not part of this source tree.
 
-`npm run test:actions` checks the current simulator page has no form submission fields for scenario inputs, remains noindex, and does not expose a legacy scenario link. Set TEST_ORIGIN to the running app URL, including its mount path if any. The check makes read-only HTTP requests.
+`npm run test:actions` checks the simulator has no form submission fields for scenario inputs and that legacy scenario links remain private and noindex. Set TEST_ORIGIN to the running app URL, including its mount path if any. The check makes read-only HTTP requests.
 
 ## Responsive navigation, 12 December 2026
 

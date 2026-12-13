@@ -4,6 +4,28 @@ import { getChain, listProfiles, tiers } from "../../backend/db/atlas";
 import { duration, label, listSchema } from "../../backend/lib/domain";
 import { Breadcrumb, ProfileCard } from "../components/Atlas";
 import { pageMetadata } from "../seo/metadata";
+const guides: Record<string, { title: string; question: string; answer: string }> = {
+  bitcoin: {
+    title: "Bitcoin confirmations and finality",
+    question: "How many confirmations does Bitcoin need?",
+    answer: "Bitcoin has probabilistic finality. Each confirmation adds work an alternative chain would have to overtake. Six confirmations take about one hour at the modeled ten-minute interval. The appropriate depth depends on the transaction value, threat assumptions and your acceptance policy.",
+  },
+  ethereum: {
+    title: "How long does Ethereum finality take?",
+    question: "When is an Ethereum transaction finalized?",
+    answer: "Two epochs total 12.8 minutes at 32 twelve-second slots per epoch. This is a baseline. Actual finality depends on which checkpoint includes the transaction and when validators finalize it.",
+  },
+  optimism: {
+    title: "Optimism transaction finality on OP Mainnet",
+    question: "When is an Optimism transaction final?",
+    answer: "A sequencer receipt gives an early inclusion signal. Ethereum publication and finality provide a later checkpoint. An OP Mainnet bridge withdrawal has a separate proof and claim process.",
+  },
+  arbitrum: {
+    title: "Arbitrum One transaction finality",
+    question: "When is an Arbitrum One transaction final?",
+    answer: "Arbitrum One receipts, Ethereum batch finality and the confirmed assertion used to claim a withdrawal are separate checkpoints. Choose the checkpoint that matches what you need to do next.",
+  },
+};
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
@@ -13,8 +35,8 @@ export async function generateMetadata({
   const c = await getChain((await params).chain);
   if (!c) notFound();
   return pageMetadata({
-    title: c ? `${c.name} finality & confirmation guide` : "Chain not found",
-    description: c?.summary ?? "This chain is not in the atlas.",
+    title: guides[c.slug]?.title ?? `${c.name} finality & confirmation guide`,
+    description: guides[c.slug]?.answer ?? c.summary,
     path: c ? `/chains/${c.slug}` : "/chains",
     indexable: !!c,
   });
@@ -28,6 +50,7 @@ export default async function ChainPage({
 }) {
   const c = await getChain((await params).chain);
   if (!c) notFound();
+  const guide = guides[c.slug];
   const parsed = listSchema.safeParse(await searchParams);
   const f = parsed.success ? parsed.data : listSchema.parse({});
   const profiles = await listProfiles(f, c.id);
@@ -41,7 +64,7 @@ export default async function ChainPage({
           {c.name}
           <em> finality.</em>
         </h1>
-        <p className="lead">{c.summary}</p>
+        <p className="lead">{guide?.answer ?? c.summary}</p>
         <div className="actions">
           <span className="badge">{label(c.finality_model)}</span>
           <Link
@@ -71,7 +94,7 @@ export default async function ChainPage({
         </div>
       </dl>
       <section className="section">
-        <h2>Confirmation bands</h2>
+        <h2>{guide?.question ?? "Confirmation bands"}</h2>
         <p className="muted">
           Half-open ranges include the lower bound and exclude the upper bound.
           These are sample observation bands, not independently measured safety

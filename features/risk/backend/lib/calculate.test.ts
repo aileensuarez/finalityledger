@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { risk } from "./calculate.ts";
+import { formatProbability, risk } from "./calculate.ts";
 const pow = {
   model: "pow",
   blockSeconds: 600,
@@ -42,4 +42,14 @@ test("large depths stay finite and unsupported models never invent a probability
   assert.equal(c.probability, null);
   assert.equal(c.waitSeconds, 768);
   assert.throws(() => risk(pow, 1, 0.5));
+});
+
+test("retains small Poisson probabilities and displays values below floating-point range", () => {
+  const reference = 5.00977013e-18;
+  const thirty = risk(pow, 30, 0.1);
+  assert.equal(thirty.kind, "probability");
+  assert.ok(Math.abs((thirty.probability ?? 0) / reference - 1) < 1e-8);
+  assert.equal(formatProbability(thirty.logProbability), "5.01e-16%");
+  assert.ok((risk(pow, 40, 0.1).probability ?? 1) < reference);
+  assert.match(formatProbability(risk(pow, 1000, 0.001).logProbability), /^\d\.\d{2}e-\d{4}%$/);
 });

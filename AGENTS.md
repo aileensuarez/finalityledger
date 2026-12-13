@@ -7,7 +7,7 @@ Next.js App Router, strict TypeScript (`noUncheckedIndexedAccess`) and PostgreSQ
 - Core owns chain/profile data, confirmation bands, sample policies, read pages, tab-local simulation and shared presentation.
 - Optional modules: `risk`, `settlement`, `policy`, `comparator`. They consume core through typed functions and fill the `simulator.results` / `atlas.compare` slots. Core remains functional with all optional modules off.
 - Source links and reviewed dates belong with the seeded chain records. Distinguish protocol facts from illustrative fees, timings, scores and policies. Never describe a modeled wait or probability as guaranteed settlement.
-- Public content is server-rendered; the browser-only simulator remains noindex. Keep `.env`, `.local/`, database files and generated output out of Git.
+- Public content is server-rendered; the browser-only simulator is indexable in public mode and legacy scenario links remain noindex. Keep `.env`, `.local/`, database files and generated output out of Git.
 - Run build, type checks, unit/database tests and relevant browser checks. `npm run test:features` rebuilds the project with add-ons disabled and restores manifests; stop any running preview before using it. See `docs/VERIFICATION.md` for the latest local evidence and limits.
 
 ## Architecture contract

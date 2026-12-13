@@ -1,14 +1,17 @@
+import Link from "next/link";
 import { listProfiles, rules } from "../../backend/db/atlas";
 import SimulatorForm from "../components/SimulatorForm";
 import { pageMetadata } from "../seo/metadata";
 export const dynamic = "force-dynamic";
-export const metadata = pageMetadata({
-  title: "Finality & settlement simulator",
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ run?: string }> }) {
+  return pageMetadata({
+  title: "Bitcoin confirmation risk calculator and finality simulator",
   description:
     "Test confirmation depth, attacker hash-share assumptions and settlement stages. Run an educational scenario in your browser tab without connecting a wallet.",
   path: "/simulator",
-  indexable: false,
-});
+  indexable: !(await searchParams).run,
+  });
+}
 export default async function SimulatorPage({
   searchParams,
 }: {
@@ -26,6 +29,9 @@ export default async function SimulatorPage({
     chainName: profile.chain_name,
     parameters: profile.parameters,
     assumptions: profile.assumptions,
+    defaultConfirmations: Math.max(1, Math.min(1000, Math.round(
+      (profile.assumptions.stages[0]?.seconds ?? 0) / profile.parameters.blockSeconds,
+    ))),
     rules: policy[profile.chain_id] ?? [],
   }));
   return (
@@ -33,15 +39,17 @@ export default async function SimulatorPage({
       <header className="page-hero compact">
         <p className="eyebrow">THE WORKBENCH / NO WALLET REQUIRED</p>
         <h1>
-          Make the assumptions.
+          Bitcoin confirmation risk calculator
           <br />
-          <em>See the trade-offs.</em>
+          <em>and finality simulator</em>
         </h1>
         <p className="lead">
-          A reproducible scenario, not a prediction. Change the inputs and
-          inspect what each model can actually tell you.
+          Estimate Bitcoin’s modeled double-spend catch-up probability from confirmation
+          depth and assumed attacker hash share. For Ethereum, Optimism and Arbitrum One,
+          explore checkpoint and withdrawal timing scenarios.
         </p>
       </header>
+      <p>See the <Link href="/methodology">calculation methodology and protocol sources</Link> for model assumptions.</p>
       {params.run && (
         <p role="status" className="notice">
           Older shared links are no longer available. Run a new scenario in this tab.

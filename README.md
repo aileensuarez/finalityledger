@@ -78,7 +78,7 @@ Older shared scenario URLs no longer expose records. Keep the existing daily cle
 
 ## SEO & deployment
 
-Every public content page has server-rendered content, unique metadata, canonical URLs and social artwork. Settlement profiles include TechArticle and BreadcrumbList JSON-LD. Comparison pages share one normalized canonical for each pair. The simulator is noindex and excluded from the sitemap.
+Every public content page has server-rendered content, unique metadata, canonical URLs and social artwork. Settlement profiles include TechArticle and BreadcrumbList JSON-LD. Comparison pages share one normalized canonical for each pair. The canonical simulator is eligible for indexing in public mode and included in the sitemap. Legacy scenario links remain noindex.
 
 Local/default configuration is **private/noindex**. Before a deliberate public deployment, set `SITE_URL` to the real HTTPS origin and `INDEXABLE=true`, then rebuild and restart. Check `/robots.txt`, `/sitemap.xml`, canonicals and social-image URLs. Use persistent PostgreSQL, HTTPS, a narrowly privileged application role, backups and your host’s process supervision. No cloud resources or domain have been provisioned by this project.
 

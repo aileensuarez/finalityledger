@@ -7,6 +7,7 @@ import { Slot } from "../../../generated/slots";
 type Model = Pick<Snapshot, "parameters" | "assumptions" | "chainName" | "rules"> & {
   id: string;
   title: string;
+  defaultConfirmations: number;
 };
 
 const sessionKey = "finalityledger:scenario";
@@ -18,7 +19,7 @@ export default function SimulatorForm({ profiles, selected, requestedProfile, ch
   children: ReactNode;
 }) {
   const [confirmations, setConfirmations] = useState(
-    profiles.find(profile => profile.id === selected)?.parameters.defaultConfirmations ?? 6,
+    profiles.find(profile => profile.id === selected)?.defaultConfirmations ?? 6,
   );
   const [scenario, setScenario] = useState<{ input: SimulationInput; stored: boolean }>();
   const [ready, setReady] = useState(false);
@@ -94,7 +95,7 @@ export default function SimulatorForm({ profiles, selected, requestedProfile, ch
                   onChange={(event) =>
                     setConfirmations(
                       profiles.find((p) => p.id === event.target.value)
-                        ?.parameters.defaultConfirmations ?? 6,
+                        ?.defaultConfirmations ?? 6,
                     )
                   }
                 >

@@ -9,15 +9,14 @@ export default function CompareLinks() {
         </div>
       </div>
       <div className="compare-links">
-        <Link href="/compare/bitcoin-vs-ethereum">
-          Bitcoin <span>vs</span> Ethereum ↗
-        </Link>
-        <Link href="/compare/ethereum-vs-optimism">
-          Ethereum <span>vs</span> OP Mainnet ↗
-        </Link>
-        <Link href="/compare/optimism-vs-arbitrum">
-          OP Mainnet <span>vs</span> Arbitrum ↗
-        </Link>
+        {[
+          ["bitcoin-vs-ethereum", "Bitcoin vs Ethereum"],
+          ["bitcoin-vs-optimism", "Bitcoin vs OP Mainnet"],
+          ["bitcoin-vs-arbitrum", "Bitcoin vs Arbitrum One"],
+          ["ethereum-vs-optimism", "Ethereum vs OP Mainnet"],
+          ["ethereum-vs-arbitrum", "Ethereum vs Arbitrum One"],
+          ["optimism-vs-arbitrum", "OP Mainnet vs Arbitrum One"],
+        ].map(([slug, name]) => <Link key={slug} href={`/compare/${slug}`}>{name} finality ↗</Link>)}
       </div>
     </section>
   );

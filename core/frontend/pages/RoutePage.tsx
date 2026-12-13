@@ -1,11 +1,41 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProfile, getChain } from "../../backend/db/atlas";
-import { duration } from "../../backend/lib/domain";
+import { duration, type Profile } from "../../backend/lib/domain";
 import { Breadcrumb, JsonLd } from "../components/Atlas";
 import { pageMetadata } from "../seo/metadata";
 import { absoluteUrl } from "../../urls";
 import { site } from "../../site";
+function routeCopy(p: Profile) {
+  if (p.slug === "canonical-withdrawal") {
+    return p.chain_slug === "optimism" ? {
+      title: "How long do Optimism withdrawals take?",
+      description: "An OP Mainnet canonical withdrawal has an approximately seven-day post-proof delay, plus time to prove and claim it on Ethereum.",
+    } : {
+      title: "How long do Arbitrum One withdrawals take?",
+      description: "An Arbitrum One canonical withdrawal has a 45,818-parent-block challenge window, about 6.4 days in this model, plus assertion and claim time.",
+    };
+  }
+  if (p.slug === "l1-publication") return {
+    title: `${p.chain_name} batch publication and Ethereum finality`,
+    description: `Follow ${p.chain_name} sequencer inclusion, L1 batch publication and the Ethereum checkpoint in this timing example.`,
+  };
+  if (p.chain_slug === "bitcoin") return p.slug === "cautious" ? {
+    title: "What do 12 Bitcoin confirmations mean?",
+    description: "Twelve Bitcoin confirmations take about two hours in this example. See how a deeper observation window changes modeled catch-up risk.",
+  } : {
+    title: "How long do 6 Bitcoin confirmations take?",
+    description: "Six Bitcoin confirmations take about one hour at ten minutes per block. Explore the inclusion budget and the assumptions behind it.",
+  };
+  if (p.chain_slug === "ethereum") return p.slug === "cautious" ? {
+    title: "Ethereum finality with a longer observation window",
+    description: "Explore a longer Ethereum observation allowance and see how it combines with an illustrative checkpoint budget. Verify the actual finalized checkpoint.",
+  } : {
+    title: "Ethereum slot timing and finalized checkpoints",
+    description: "See how Ethereum’s twelve-second slots and 32-slot epochs relate to an illustrative transaction settlement budget.",
+  };
+  return { title: p.title, description: p.summary };
+}
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
@@ -16,8 +46,7 @@ export async function generateMetadata({
   const p = await getProfile(chain, slug);
   if (!p) notFound();
   return pageMetadata({
-    title: p?.title ?? "Profile not found",
-    description: p?.summary ?? "Settlement profile unavailable.",
+    ...routeCopy(p),
     path: `/routes/${chain}/${slug}`,
     indexable: !!p,
   });
@@ -31,14 +60,15 @@ export default async function RoutePage({
   const p = await getProfile(chain, slug);
   const c = await getChain(chain);
   if (!p || !c) notFound();
+  const copy = routeCopy(p);
   const url = absoluteUrl(`/routes/${chain}/${slug}`);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "TechArticle",
-        headline: p.title,
-        description: p.summary,
+        headline: copy.title,
+        description: copy.description,
         url,
         dateModified: String(c.reviewed_on).slice(0, 10),
         author: {
@@ -69,8 +99,8 @@ export default async function RoutePage({
       />
       <header className="page-hero">
         <p className="eyebrow">SETTLEMENT PROFILE / {p.risk_tier}</p>
-        <h1>{p.title}</h1>
-        <p className="lead">{p.summary}</p>
+        <h1>{copy.title}</h1>
+        <p className="lead">{copy.description}</p>
         <Link className="button primary" href={`/simulator?profile=${p.id}`}>
           Run this scenario ↗
         </Link>

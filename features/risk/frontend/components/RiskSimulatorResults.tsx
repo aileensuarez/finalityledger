@@ -1,4 +1,4 @@
-import { risk } from "../../backend/lib/calculate";
+import { formatProbability, risk } from "../../backend/lib/calculate";
 import { duration, type Snapshot } from "../../../../core/backend/lib/domain";
 export default function RiskSimulatorResults({
   snapshot,
@@ -15,8 +15,8 @@ export default function RiskSimulatorResults({
       <p className="eyebrow">01 / REORG RISK</p>
       <h3>
         {r.kind === "probability"
-          ? `${(r.probability * 100).toPrecision(3)}%`
-          : "Checkpoint required"}
+          ? formatProbability(r.logProbability)
+          : snapshot.parameters.model === "optimistic" ? "Ethereum checkpoint required" : "Validator checkpoint required"}
       </h3>
       <p className="metric-label">
         {r.kind === "probability"
@@ -25,11 +25,7 @@ export default function RiskSimulatorResults({
       </p>
       <dl className="metrics">
         <div>
-          <dt>Model score / 100</dt>
-          <dd>{r.score}</dd>
-        </div>
-        <div>
-          <dt>Expected observation</dt>
+          <dt>{r.kind === "probability" ? "Expected block time budget" : "Illustrative checkpoint budget"}</dt>
           <dd>{duration(r.waitSeconds)}</dd>
         </div>
       </dl>

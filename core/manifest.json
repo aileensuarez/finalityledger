@@ -27,8 +27,7 @@
       "label": "Simulator",
       "area": "public",
       "component": "SimulatorPage",
-      "nav": 20,
-      "indexable": false
+      "nav": 20
     },
     {
       "path": "/methodology",

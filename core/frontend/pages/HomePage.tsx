@@ -31,11 +31,11 @@ export default async function HomePage({
             <span className="live-dot" /> A FIELD GUIDE TO SETTLEMENT
           </p>
           <h1>
-            Included isn’t
+            Blockchain finality
             <br />
-            <em>irreversible.</em>
+            <em>and settlement</em>
           </h1>
-          <p className="eyebrow">Blockchain finality, reorg risk &amp; settlement atlas</p>
+          <p className="eyebrow">Included isn’t irreversible.</p>
           <p className="lead">
             Trace the space between a transaction landing and a settlement you
             can reason about. Models, checkpoints and trade-offs—made visible.

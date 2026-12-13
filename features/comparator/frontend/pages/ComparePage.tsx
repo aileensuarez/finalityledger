@@ -23,7 +23,7 @@ export async function generateMetadata({
         : "Comparison unavailable",
     description:
       a && b
-        ? `Compare ${a.name} and ${b.name} checkpoints, block assumptions and canonical withdrawal trade-offs.`
+        ? `Compare ${a.name} and ${b.name} finality checkpoints, inclusion intervals and settlement paths.`
         : "Choose two different chains.",
     path:
       a && b
@@ -61,7 +61,7 @@ export default async function ComparePage({
         <h1>
           {a.name}
           <em> vs </em>
-          {b.name}
+          {b.name} finality
         </h1>
         <p className="lead">
           A faster receipt is not a stronger finality guarantee. Compare the

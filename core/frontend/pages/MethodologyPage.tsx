@@ -1,6 +1,6 @@
 import { pageMetadata } from "../seo/metadata";
 export const metadata = pageMetadata({
-  title: "Methodology, assumptions & sources",
+  title: "Bitcoin double-spend probability and blockchain finality methodology",
   description:
     "How FinalityLedger models PoW catch-up probability, economic checkpoints and optimistic withdrawals. Learn the limits of each educational scenario.",
   path: "/methodology",
@@ -11,9 +11,9 @@ export default function MethodologyPage() {
       <header className="page-hero">
         <p className="eyebrow">MODEL NOTES / VERSION 1</p>
         <h1>
-          Know the limits.
+          Blockchain finality methodology
           <br />
-          <em>Then use the model.</em>
+          <em>Calculations and assumptions</em>
         </h1>
         <p>FinalityLedger is a CodigoAi educational project by Aileen Suarez. It uses published protocol sources and seeded scenarios to explain how settlement works. Scenario values are illustrative.</p>
         <p className="lead">
@@ -22,7 +22,7 @@ export default function MethodologyPage() {
         </p>
       </header>
       <section>
-        <h2>01 / Probabilistic proof of work</h2>
+        <h2>01 / Bitcoin double-spend probability model</h2>
         <p>
           The risk module implements the Poisson catch-up approximation in
           section 11 of the Bitcoin whitepaper. The attacker share q is an
@@ -79,12 +79,11 @@ export default function MethodologyPage() {
         </p>
       </section>
       <section>
-        <h2>04 / Scores, fees & example policies</h2>
+        <h2>04 / Fees and example policies</h2>
         <p>
-          A PoW score is the modeled percentage rounded to an integer.
-          Checkpoint/rollup scores are fixed, illustrative category markers
-          (30/65), not measured risk or rankings between networks. USD fees,
-          batch delays and transaction values are assumptions, not live quotes.
+          Bitcoin results show a modeled probability, including scientific notation for small
+          values. The proof-of-stake and rollup models identify the checkpoint to verify.
+          USD fees, batch delays and transaction values are illustrative inputs.
           Policy examples are discussion aids, not safety guarantees or
           financial recommendations.
         </p>
