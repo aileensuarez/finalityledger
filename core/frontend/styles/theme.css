@@ -1112,3 +1112,12 @@ tr:last-child th {
   .desktop-navigation { display: none; }
   .mobile-navigation { display: block; }
 }
+
+footer.bar.foot .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1rem;
+  min-height: 0;
+  padding: 0;
+}

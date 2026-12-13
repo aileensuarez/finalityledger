@@ -10,7 +10,7 @@
 - All four optional modules disabled, real production build: 15 core content routes render, comparison returns 404, comparison links disappear and public sitemap follows feature availability. Manifests restored afterward.
 - All modules enabled: 21 content routes return 200 with distinct titles, canonical/description tags, one H1 each, and profile TechArticle/BreadcrumbList JSON-LD.
 - Public indexing configuration on a test-only `.example` origin: chain/profile/comparison sitemap entries present; simulator excluded. Local default restored to private/noindex, with empty sitemap.
-- Browser workflow: actual Server Action submits and PostgreSQL-persisted Bitcoin and OP canonical-withdrawal scenarios; result UUID links survive reload. OP result correctly distinguishes checkpoint risk from a seven-day challenge budget. Profile-specific confirmation defaults update on selection.
+- Earlier browser workflow, superseded by tab-only simulation: actual Server Action submits and PostgreSQL-persisted Bitcoin and OP canonical-withdrawal scenarios; result UUID links survive reload. OP result correctly distinguishes checkpoint risk from a seven-day challenge budget. Profile-specific confirmation defaults update on selection.
 - Browser visits covered hub, chain, settlement profile, comparison, simulator and methodology. Compared settlement-path choices through the real GET form. No captured console errors.
 - Desktop, 768px tablet and 390px phone checks on relevant hub/simulator/comparison views: no document-level horizontal overflow. Narrow layouts stack controls and cards. Focus styles and labeled native controls are present. Motion is finite and disabled by reduced-motion CSS.
 - npm install audit reported zero known vulnerabilities at install time. This is not a comprehensive security audit.
@@ -24,7 +24,7 @@ No live chain or fee feed. Timings, fees, category scores and policies are educa
 
 The production build passed with a deployment subpath. Twenty public content routes passed canonical, favicon/social-image URL and indexability checks; simulator pages stayed noindex and missing records returned 404. Request guard wiring imports only active modules. Core pages also built and served with every optional module disabled and physically removed; all manifests/folders were restored. Nine unit tests and the rollback-only PostgreSQL test passed. Clear stale .next route types before optional-module verification and stop any active preview first. Host showcase controls are not part of this source tree.
 
-`npm run test:actions` submits both ordinary HTML and hydrated Server Actions, verifies persisted results and checks that redirects contain the configured mount path exactly once. Set TEST_ORIGIN to the running app URL and EXPECTED_PUBLIC_URL to its canonical public root when testing behind a proxy. It writes two anonymous numerical scenarios; use an isolated test database or a deliberate deployment smoke test.
+`npm run test:actions` checks the current simulator page has no form submission fields for scenario inputs, remains noindex, and does not expose a legacy scenario link. Set TEST_ORIGIN to the running app URL, including its mount path if any. The check makes read-only HTTP requests.
 
 ## Responsive navigation, 12 December 2026
 

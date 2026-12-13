@@ -45,7 +45,13 @@ export default function PublicShell({
           <a href="https://codigoai.dev">CodigoAi</a> ·{" "}
           <a href="https://github.com/aileensuarez/finalityledger">Source ↗</a>
         </p>
-        <p className="project-links"><a href="https://codigoai.dev/projects">All projects</a> · <a href="https://codigoai.dev/notes/finalityledger">Engineering Notes</a> · <a href="https://codigoai.dev/contact?project=finalityledger">Contact engineer</a></p>
+        <nav className="project-links" aria-label="Footer">
+              <a href="https://codigoai.dev/projects">All projects</a>
+              <a href="https://codigoai.dev/notes/finalityledger">Engineering notes</a>
+              <Link href="/methodology">About the model</Link>
+              <Link href="/methodology#privacy">Privacy</Link>
+              <a href="https://codigoai.dev/contact?project=finalityledger">Contact engineer</a>
+            </nav>
       </footer>
 
     </>

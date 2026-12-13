@@ -15,6 +15,7 @@ export default function MethodologyPage() {
           <br />
           <em>Then use the model.</em>
         </h1>
+        <p>FinalityLedger is a CodigoAi educational project by Aileen Suarez. It uses published protocol sources and seeded scenarios to explain how settlement works. Scenario values are illustrative.</p>
         <p className="lead">
           Finality is a property of a protocol under assumptions. Settlement is
           also a decision about what you need to do next.
@@ -88,15 +89,18 @@ export default function MethodologyPage() {
           financial recommendations.
         </p>
       </section>
-      <section>
-        <h2>05 / Data provenance & privacy</h2>
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">05 / Simulator privacy</h2>
         <p>
-          Protocol sources were reviewed on 9 December 2026. All operational
-          budgets are seeded sample scenarios, with no live RPC monitoring.
-          Simulation inputs and a snapshot of assumptions are stored for 30
-          days. No wallet address, IP address or user agent is stored by this
-          application. Anyone with a simulation link can read it; do not enter
-          sensitive values. Simulator pages are excluded from indexing.
+          The simulator downloads public model data and calculates results in this browser tab.
+          The last scenario is kept in the tab’s session storage when available. Scenario inputs
+          and results stay off the server. Older shared scenario links have been retired.
+        </p>
+        <p>Hosting and network providers process ordinary requests to deliver and protect the service.</p>
+        <p>
+          Aileen Suarez operates FinalityLedger. For privacy questions or requests, email{' '}
+          <a href="mailto:hello@codigoai.dev">hello@codigoai.dev</a>. When you use the project contact form, the{' '}
+          <a href="https://codigoai.dev/privacy#enquiries">CodigoAi enquiry notice</a> applies.
         </p>
       </section>
     </article>

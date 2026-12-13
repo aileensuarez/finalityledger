@@ -97,10 +97,6 @@ export type Snapshot = {
   profileTitle: string;
   rules: Rule[];
 };
-export type SimulationState =
-  | { status: "idle" }
-  | { status: "error"; message: string }
-  | { status: "completed"; id: string; snapshot: Snapshot };
 export function duration(seconds: number): string {
   if (seconds < 60) return `${Number(seconds.toFixed(2))}s`;
   if (seconds < 3600) return `${Number((seconds / 60).toFixed(1))} min`;

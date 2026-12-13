@@ -53,14 +53,6 @@ export async function getProfile(chain: string, slug: string) {
       }
     : null;
 }
-export async function profileById(id: number) {
-  const rows = await query<{ chain_slug: string; slug: string }>(
-    "SELECT c.slug AS chain_slug,p.slug FROM settlement_profiles p JOIN chains c ON c.id=p.chain_id WHERE p.id=$1",
-    [id],
-  );
-  const r = rows[0];
-  return r ? getProfile(r.chain_slug, r.slug) : null;
-}
 export async function rules(chainId: string) {
   return query<Rule>(
     "SELECT confirmations,checkpoint,rationale,minimum_value,maximum_value,use_case FROM policy_rules WHERE chain_id=$1 ORDER BY use_case,minimum_value,id LIMIT 100",

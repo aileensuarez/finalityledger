@@ -4,9 +4,11 @@
 
 [Explore FinalityLedger’s blockchain finality atlas](https://finalityledger.codigoai.dev) · [Engineering notes](https://codigoai.dev/notes/finalityledger)
 
-A server-rendered atlas for Bitcoin, Ethereum, OP Mainnet and Arbitrum One, with eight sample settlement paths and a PostgreSQL-backed simulator. No wallet connection, live RPC feed, third-party auth, queue, Redis, external search service or UI library.
+A server-rendered atlas for Bitcoin, Ethereum, OP Mainnet and Arbitrum One, with eight sample settlement paths and a simulator that runs in the browser. No wallet connection, live RPC feed, third-party auth, queue, Redis, external search service or UI library.
 
 [![FinalityLedger blockchain finality and settlement atlas](public/social.png)](https://finalityledger.codigoai.dev)
+
+The methodology page explains tab-only simulation storage.
 
 ## Run locally
 
@@ -35,7 +37,6 @@ app/                    Next.js wiring: layouts, sitemap, robots, boundaries
 core/
   backend/db/           pg pool, queries, migrations and idempotent seed
   backend/lib/          validated domain types and shared presentation helpers
-  backend/actions.ts    validated, transactional simulation persistence
   frontend/pages/       hub, chain, settlement profile, simulator, methodology
 features/
   risk/                 PoW catch-up approximation / checkpoint explanation
@@ -44,7 +45,7 @@ features/
   comparator/           chain and settlement-path comparison pages
 ```
 
-Core offers `simulator.results` and `atlas.compare` slots. Features consume core; core never imports feature implementations. Disable an add-on in its manifest and rebuild: its slot contributions disappear, and disabling comparator also removes its routes and sitemap entries. The atlas and saved scenario inputs still work with all add-ons disabled. Do not edit generated route files.
+Core offers `simulator.results` and `atlas.compare` slots. Features consume core; core never imports feature implementations. Disable an add-on in its manifest and rebuild: its slot contributions disappear, and disabling comparator also removes its routes and sitemap entries. The atlas and tab-local simulator still works with all add-ons disabled. Do not edit generated route files.
 
 ## Data integrity
 
@@ -71,15 +72,13 @@ Changing protocol versions or live conditions requires reviewing these assumptio
 
 ## Public simulator & privacy
 
-Zod validates Server Action input and domain JSON. SQL values are parameterized. Next.js checks Server Action origins; API wiring retains the starter’s origin guard. The action body limit is 16 KB. Errors shown to visitors never expose database details.
+The simulator loads public model and policy data and calculates in the browser. It validates inputs with Zod and keeps the last completed scenario in sessionStorage for the current tab. The result remains available in memory if browser storage is blocked. The simulator makes no server request to run or save a scenario.
 
-Anonymous writes are capped globally at 60 accepted simulations per minute using a transaction-level advisory lock and indexed time query. This shared demo budget is intentionally simple: it prevents unbounded accepted writes but is not full distributed abuse protection. Consider per-client controls at your hosting boundary for an exposed service.
-
-Scenarios retain their original input, policy data and model assumptions for reproducibility. No wallet address, IP address or user agent is stored by this application. Anyone with a scenario UUID link can read it. Do not enter sensitive values. Old runs are deleted on successful writes after 30 days; run `npm run cleanup` daily for maintenance even when there are no submissions. The app does not ship an external scheduler.
+Older shared scenario URLs no longer expose records. Keep the existing daily cleanup task during the transition so legacy rows expire under the 30-day policy.
 
 ## SEO & deployment
 
-Every public content page has server-rendered content, unique metadata, canonical URLs and social artwork. Settlement profiles include TechArticle and BreadcrumbList JSON-LD. Comparison pages share one normalized canonical for each pair. The simulator and its saved runs are noindex and excluded from the sitemap.
+Every public content page has server-rendered content, unique metadata, canonical URLs and social artwork. Settlement profiles include TechArticle and BreadcrumbList JSON-LD. Comparison pages share one normalized canonical for each pair. The simulator is noindex and excluded from the sitemap.
 
 Local/default configuration is **private/noindex**. Before a deliberate public deployment, set `SITE_URL` to the real HTTPS origin and `INDEXABLE=true`, then rebuild and restart. Check `/robots.txt`, `/sitemap.xml`, canonicals and social-image URLs. Use persistent PostgreSQL, HTTPS, a narrowly privileged application role, backups and your host’s process supervision. No cloud resources or domain have been provisioned by this project.
 
