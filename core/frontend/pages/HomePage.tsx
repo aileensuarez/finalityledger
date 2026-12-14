@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { listChains, listProfiles, atlasStats } from "../../backend/db/atlas";
 import { listSchema } from "../../backend/lib/domain";
@@ -13,18 +14,11 @@ export const metadata = pageMetadata({
     "Explore Bitcoin, Ethereum and rollup finality. Compare confirmation checkpoints, settlement assumptions and cross-chain withdrawal stages.",
   path: "/",
 });
-export default async function HomePage({
+export default function HomePage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
-  const raw = await searchParams;
-  const valid = listSchema.safeParse(raw);
-  const filters = valid.success ? valid.data : listSchema.parse({});
-  const chains = await listChains(filters);
-  const profiles = await listProfiles({});
-  const stats = await atlasStats();
-  const shown = chains.slice(0, 20);
   return (
     <>
       {site.mode === "public" && (
@@ -120,6 +114,27 @@ export default async function HomePage({
           <p>Different chains. Different guarantees.</p>
         </div>
       </section>
+      <Suspense fallback={<div className="loading-state" role="status">Loading the atlas…</div>}>
+        <AtlasContent searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+async function AtlasContent({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  const raw = await searchParams;
+  const valid = listSchema.safeParse(raw);
+  const filters = valid.success ? valid.data : listSchema.parse({});
+  const chains = await listChains(filters);
+  const profiles = await listProfiles({});
+  const stats = await atlasStats();
+  const shown = chains.slice(0, 20);
+  return (
+    <>
       <div className="stats-strip">
         <div>
           <strong>{String(stats.chains).padStart(2, "0")}</strong>

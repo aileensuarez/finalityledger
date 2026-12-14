@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { absoluteUrl } from "../core/urls";
 import { site } from "../core/site";
 import { Slot } from "../generated/slots";
 import "../core/frontend/styles/base.css";
 import "../core/frontend/styles/theme.css";
+
+export const viewport: Viewport = { themeColor: "#0b111c" };
 
 export const metadata: Metadata = {
   icons: { icon: { url: absoluteUrl("/icon.svg"), type: "image/svg+xml" } },
