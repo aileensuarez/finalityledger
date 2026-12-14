@@ -20,6 +20,7 @@ export default function MethodologyPage() {
           Finality is a property of a protocol under assumptions. Settlement is
           also a decision about what you need to do next.
         </p>
+        <a href="#privacy">Read about simulator privacy</a>
       </header>
       <section>
         <h2>01 / Bitcoin double-spend probability model</h2>
@@ -88,7 +89,7 @@ export default function MethodologyPage() {
           financial recommendations.
         </p>
       </section>
-      <section id="privacy" aria-labelledby="privacy-title">
+      <section className="methodology-privacy" id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">05 / Simulator privacy</h2>
         <p>
           The simulator downloads public model data and calculates results in this browser tab.

@@ -898,6 +898,10 @@ tr:last-child th {
 .prose h2 {
   font-size: 1.6rem;
 }
+.methodology-privacy {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 2rem;
+}
 .prose pre {
   padding: 1.4rem;
   white-space: pre-wrap;
@@ -1120,4 +1124,11 @@ footer.bar.foot .project-links {
   gap: .5rem 1rem;
   min-height: 0;
   padding: 0;
+}
+
+@media (max-width: 48rem) {
+  .bar.foot { display: grid; justify-content: center; justify-items: center; gap: 1rem; text-align: center; }
+  .bar.foot p { display: block; padding: 0; }
+  footer.bar.foot .project-links { row-gap: .25rem; }
+  footer.bar.foot .project-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
