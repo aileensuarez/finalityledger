@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getProfile, getChain } from "../../backend/db/atlas";
 import { duration, type Profile } from "../../backend/lib/domain";
 import { Breadcrumb, JsonLd } from "../components/Atlas";
-import { pageMetadata } from "../seo/metadata";
+import { aileenPerson, pageMetadata } from "../seo/metadata";
 import { absoluteUrl } from "../../urls";
 import { site } from "../../site";
 function routeCopy(p: Profile) {
@@ -71,11 +71,7 @@ export default async function RoutePage({
         description: copy.description,
         url,
         dateModified: String(c.reviewed_on).slice(0, 10),
-        author: {
-          "@type": "Person",
-          name: "Aileen Suarez",
-          url: "https://aileensuarez.dev",
-        },
+        author: aileenPerson,
         about: { "@type": "Thing", name: c.name },
       },
       {

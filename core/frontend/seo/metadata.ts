@@ -44,3 +44,15 @@ export function pageMetadata({
     },
   };
 }
+
+export const aileenPerson = {
+  "@type": "Person",
+  "@id": "https://aileensuarez.dev/#person",
+  name: "Aileen Suarez",
+  alternateName: "Ai Suarez",
+  url: "https://aileensuarez.dev/",
+  sameAs: [
+    "https://www.linkedin.com/in/aileensuarez/",
+    "https://github.com/aileensuarez",
+  ],
+};

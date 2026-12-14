@@ -5,7 +5,7 @@ import { listSchema } from "../../backend/lib/domain";
 import { ChainCard, JsonLd, ProfileCard } from "../components/Atlas";
 import { site } from "../../site";
 import { absoluteUrl } from "../../urls";
-import { pageMetadata } from "../seo/metadata";
+import { aileenPerson, pageMetadata } from "../seo/metadata";
 import { Slot } from "../../../generated/slots";
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
@@ -30,18 +30,9 @@ export default function HomePage({
               "@id": `${site.url}#website`,
               name: site.name,
               url: site.url,
-              publisher: { "@id": "https://aileensuarez.dev/#person" },
+              publisher: { "@id": aileenPerson["@id"] },
             },
-            {
-              "@type": "Person",
-              "@id": "https://aileensuarez.dev/#person",
-              name: "Aileen Suarez",
-              url: "https://aileensuarez.dev/",
-              sameAs: [
-                "https://www.linkedin.com/in/aileensuarez/",
-                "https://github.com/aileensuarez",
-              ],
-            },
+            aileenPerson,
             {
               "@type": "WebApplication",
               "@id": absoluteUrl("/simulator#app"),
@@ -54,7 +45,7 @@ export default function HomePage({
               isAccessibleForFree: true,
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               image: absoluteUrl("/social.png"),
-              creator: { "@id": "https://aileensuarez.dev/#person" },
+              creator: { "@id": aileenPerson["@id"] },
               isPartOf: { "@id": `${site.url}#website` },
             },
           ],
