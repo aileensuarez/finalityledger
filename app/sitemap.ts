@@ -20,5 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((p) => p.indexable && !p.path.includes("["))
       .map((p) => p.path),
     ...extra,
-  ].map((path) => ({ url: absoluteUrl(path) }));
+  ].map((path) => ({
+    url: absoluteUrl(path),
+    ...(path === "/" ? { lastModified: "2026-12-14" } : {}),
+  }));
 }

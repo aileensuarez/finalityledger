@@ -3,6 +3,7 @@ import { listChains, listProfiles, atlasStats } from "../../backend/db/atlas";
 import { listSchema } from "../../backend/lib/domain";
 import { ChainCard, JsonLd, ProfileCard } from "../components/Atlas";
 import { site } from "../../site";
+import { absoluteUrl } from "../../urls";
 import { pageMetadata } from "../seo/metadata";
 import { Slot } from "../../../generated/slots";
 export const dynamic = "force-dynamic";
@@ -29,20 +30,40 @@ export default async function HomePage({
       {site.mode === "public" && (
         <JsonLd data={{
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": `${site.url}#website`,
-          name: site.name,
-          url: site.url,
-          publisher: {
-            "@type": "Person",
-            "@id": "https://aileensuarez.dev/#person",
-            name: "Aileen Suarez",
-            url: "https://aileensuarez.dev/",
-            sameAs: [
-              "https://www.linkedin.com/in/aileensuarez/",
-              "https://github.com/aileensuarez",
-            ],
-          },
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${site.url}#website`,
+              name: site.name,
+              url: site.url,
+              publisher: { "@id": "https://aileensuarez.dev/#person" },
+            },
+            {
+              "@type": "Person",
+              "@id": "https://aileensuarez.dev/#person",
+              name: "Aileen Suarez",
+              url: "https://aileensuarez.dev/",
+              sameAs: [
+                "https://www.linkedin.com/in/aileensuarez/",
+                "https://github.com/aileensuarez",
+              ],
+            },
+            {
+              "@type": "WebApplication",
+              "@id": absoluteUrl("/simulator#app"),
+              name: "FinalityLedger settlement simulator",
+              url: absoluteUrl("/simulator"),
+              description: "Explore educational blockchain settlement scenarios for Bitcoin, Ethereum, OP Mainnet and Arbitrum One.",
+              applicationCategory: "EducationalApplication",
+              operatingSystem: "Any",
+              browserRequirements: "Requires JavaScript",
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              image: absoluteUrl("/social.png"),
+              creator: { "@id": "https://aileensuarez.dev/#person" },
+              isPartOf: { "@id": `${site.url}#website` },
+            },
+          ],
         }} />
       )}
       <section className="hero">
