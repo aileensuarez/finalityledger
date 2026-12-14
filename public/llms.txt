@@ -1,0 +1,15 @@
+# FinalityLedger
+
+> A free CodigoAi demo by Aileen Suarez for exploring blockchain finality and cross-chain settlement.
+
+Compare Bitcoin, Ethereum, OP Mainnet and Arbitrum One through source-reviewed protocol summaries and illustrative scenarios. The simulator runs in the browser without a wallet. Its inputs and results illustrate model assumptions and do not provide live network measurements or settlement guarantees.
+
+## Main pages
+
+- [Settlement atlas](https://finalityledger.codigoai.dev/): Browse chain summaries and settlement paths.
+- [Settlement simulator](https://finalityledger.codigoai.dev/simulator): Explore confirmation depth, finality checkpoints and withdrawal stages.
+- [Methodology](https://finalityledger.codigoai.dev/methodology): Read the model assumptions, limitations and simulator privacy details.
+
+## Engineering
+
+- [Building a blockchain settlement simulator with Next.js](https://codigoai.dev/notes/building-a-blockchain-settlement-simulator-with-nextjs): Architecture choices, demo workflow and the limits of the simulation models.
