@@ -206,13 +206,7 @@ button:disabled {
 .foot {
   border-top: 1px solid var(--line);
   border-bottom: 0;
-  padding: 2rem;
   color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.8rem;
 }
 .foot p {
   margin: 0;
@@ -1034,9 +1028,6 @@ tr:last-child th {
   .sim-form .button {
     width: 100%;
   }
-  .foot {
-    padding: 1.5rem 1.25rem;
-  }
   .table-wrap th,
   .table-wrap td {
     padding: 0.8rem;
@@ -1115,20 +1106,4 @@ tr:last-child th {
   .bar .brand { width: auto; margin-right: auto; }
   .desktop-navigation { display: none; }
   .mobile-navigation { display: block; }
-}
-
-footer.bar.foot .project-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem 1rem;
-  min-height: 0;
-  padding: 0;
-}
-
-@media (max-width: 48rem) {
-  .bar.foot { display: grid; justify-content: center; justify-items: center; gap: 1rem; text-align: center; }
-  .bar.foot p { display: block; padding: 0; }
-  footer.bar.foot .project-links { row-gap: .25rem; }
-  footer.bar.foot .project-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }

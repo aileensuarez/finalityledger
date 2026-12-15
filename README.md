@@ -110,4 +110,6 @@ For production, deploy `.next/standalone/` with Node 24+, supply DATABASE_URL an
 
 The public header switches to a native Menu disclosure at 800px and below. Links remain usable without JavaScript. After hydration, Escape, outside clicks, route changes and returning to desktop close the menu; keyboard dismissal returns focus to its summary.
 
+The shared public footer is rendered by `core/frontend/shell/ProjectFooter.tsx` on all public pages. It groups project links, the CodigoAi portfolio and Aileen’s profiles.
+
 The footer’s Contact engineer link opens [CodigoAi’s enquiry form](https://codigoai.dev/contact?project=finalityledger) with FinalityLedger preselected. Form handling remains on CodigoAi; no contact form or email configuration is copied into this application.
