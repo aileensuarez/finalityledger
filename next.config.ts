@@ -12,6 +12,10 @@ const config: NextConfig = {
   },
   async headers() {
     return [
+      ...(process.env.INDEXABLE === "true" ? [{
+        source: "/",
+        headers: [{ key: "Link", value: `<${process.env.NEXT_PUBLIC_BASE_PATH || ""}/llms.txt>; rel="describedby"; type="text/plain"` }],
+      }] : []),
       {
         source: "/(.*)",
         headers: [

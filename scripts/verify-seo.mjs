@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 const origin = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:5194/atlas';
 const canonicalRoot = process.env.EXPECTED_PUBLIC_URL ?? 'https://atlas.example/atlas';
+const robots = await fetch(origin + '/robots.txt');
+assert.equal(robots.status, 200);
+assert.match(robots.headers.get('content-type'), /^text\/plain/);
+assert.deepEqual((await robots.text()).trim().split(/\r?\n/), [
+  'User-Agent: *',
+  'Allow: /',
+  'Disallow: ' + new URL(canonicalRoot + '/api/').pathname,
+  'Content-Signal: ai-train=yes, search=yes, ai-input=yes',
+  'Sitemap: ' + canonicalRoot + '/sitemap.xml',
+]);
+const home = await fetch(origin);
+assert.ok(home.headers.get('link')?.includes('<' + new URL(canonicalRoot + '/llms.txt').pathname + '>; rel="describedby"'));
 const response = await fetch(origin + '/sitemap.xml');
 assert.equal(response.status, 200);
 const urls = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x => x[1]);
