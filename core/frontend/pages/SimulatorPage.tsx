@@ -1,3 +1,4 @@
+import { Slot } from '../../../generated/slots';
 import Link from "next/link";
 import { listProfiles, rules } from "../../backend/db/atlas";
 import SimulatorForm from "../components/SimulatorForm";
@@ -36,6 +37,7 @@ export default async function SimulatorPage({
   }));
   return (
     <>
+      <Slot name="simulator.tools" profiles={profiles} />
       <header className="page-hero compact">
         <p className="eyebrow">THE WORKBENCH / NO WALLET REQUIRED</p>
         <h1>

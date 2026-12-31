@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "explore-settlement-finality",
+      "type": "skill-md",
+      "description": "Compare blockchain settlement checkpoints and run an educational confirmation or withdrawal scenario.",
+      "url": "https://finalityledger.codigoai.dev/.well-known/agent-skills/explore-settlement-finality/SKILL.md",
+      "digest": "sha256:02811e28df020c1324b800fbc70f865a37d783bf70df89eddaa2a7326300bfe6"
+    }
+  ]
+}

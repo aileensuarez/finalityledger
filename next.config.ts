@@ -14,7 +14,7 @@ const config: NextConfig = {
     return [
       ...(process.env.INDEXABLE === "true" ? [{
         source: "/",
-        headers: [{ key: "Link", value: `<${process.env.NEXT_PUBLIC_BASE_PATH || ""}/llms.txt>; rel="describedby"; type="text/plain"` }],
+        headers: [{ key: "Vary", value: "Accept" }, { key: "Link", value: `<${process.env.NEXT_PUBLIC_BASE_PATH || ""}/llms.txt>; rel="describedby"; type="text/plain"` }],
       }] : []),
       {
         source: "/(.*)",

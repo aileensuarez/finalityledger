@@ -1,3 +1,4 @@
+import AtlasTool from '../components/AtlasTool';
 import { Suspense } from "react";
 import Link from "next/link";
 import { listChains, listProfiles, atlasStats } from "../../backend/db/atlas";
@@ -126,6 +127,7 @@ async function AtlasContent({
   const shown = chains.slice(0, 20);
   return (
     <>
+      <AtlasTool chains={chains} />
       <div className="stats-strip">
         <div>
           <strong>{String(stats.chains).padStart(2, "0")}</strong>

@@ -4,6 +4,7 @@
   "requires": [],
   "pages": [],
   "slots": [
+    { "name": "simulator.tools", "component": "RiskTool" },
     {
       "name": "simulator.results",
       "component": "RiskSimulatorResults",
