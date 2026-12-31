@@ -13,6 +13,13 @@ assert.deepEqual((await robots.text()).trim().split(/\r?\n/), [
 ]);
 const home = await fetch(origin);
 assert.ok(home.headers.get('link')?.includes('<' + new URL(canonicalRoot + '/llms.txt').pathname + '>; rel="describedby"'));
+const filter = (await home.text()).match(/<form\b[^>]*toolname="filter_finality_atlas"[^>]*>/)?.[0];
+assert.ok(filter?.includes('tooldescription="'));
+assert.doesNotMatch(filter, /\btoolautosubmit\b/i);
+const guide = await fetch(origin, { headers: { Accept: 'text/markdown' } });
+assert.match(guide.headers.get('content-type'), /^text\/markdown/);
+assert.match(guide.headers.get('vary'), /\bAccept\b/i);
+assert.equal(await guide.text(), await (await fetch(origin + '/llms.txt')).text());
 const response = await fetch(origin + '/sitemap.xml');
 assert.equal(response.status, 200);
 const urls = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x => x[1]);

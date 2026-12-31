@@ -155,7 +155,10 @@ async function AtlasContent({ listing }: { listing: ReturnType<typeof loadListin
           </div>
           <span className="muted">A receipt is only the beginning.</span>
         </div>
-        <form className="filter-bar">
+        <form className="filter-bar" method="get" {...{
+          toolname: "filter_finality_atlas",
+          tooldescription: "Select a finality model to narrow the visible chain cards. The user applies the filter.",
+        }}>
           <label>
             Finality model
             <select name="model" defaultValue={filters.model ?? ""}>
