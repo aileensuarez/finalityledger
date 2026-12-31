@@ -15,13 +15,22 @@ export const metadata = pageMetadata({
     "Explore Bitcoin, Ethereum and rollup finality. Compare confirmation checkpoints, settlement assumptions and cross-chain withdrawal stages.",
   path: "/",
 });
+async function loadListing(searchParams: Promise<Record<string, string | undefined>>) {
+  const valid = listSchema.safeParse(await searchParams);
+  const filters = valid.success ? valid.data : listSchema.parse({});
+  return { filters, chains: await listChains(filters) };
+}
+
 export default function HomePage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
+  // Register before the streamed cards hydrate. The tool shares their filtered query.
+  const listing = loadListing(searchParams);
   return (
     <>
+      <AtlasTool listing={listing} />
       {site.mode === "public" && (
         <JsonLd data={{
           "@context": "https://schema.org",
@@ -107,27 +116,19 @@ export default function HomePage({
         </div>
       </section>
       <Suspense fallback={<div className="loading-state" role="status">Loading the atlas…</div>}>
-        <AtlasContent searchParams={searchParams} />
+        <AtlasContent listing={listing} />
       </Suspense>
     </>
   );
 }
 
-async function AtlasContent({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const raw = await searchParams;
-  const valid = listSchema.safeParse(raw);
-  const filters = valid.success ? valid.data : listSchema.parse({});
-  const chains = await listChains(filters);
+async function AtlasContent({ listing }: { listing: ReturnType<typeof loadListing> }) {
+  const { filters, chains } = await listing;
   const profiles = await listProfiles({});
   const stats = await atlasStats();
   const shown = chains.slice(0, 20);
   return (
     <>
-      <AtlasTool chains={chains} />
       <div className="stats-strip">
         <div>
           <strong>{String(stats.chains).padStart(2, "0")}</strong>
